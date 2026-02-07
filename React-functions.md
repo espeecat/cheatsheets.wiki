@@ -264,16 +264,70 @@ export function MyComponent({ title, children }: Props) {
 }
 ```
 
-------------------------------------------------------------------------
+### REACT FC
 
-## Summary
+```
+const MyComp: FC = () => {
+  return <div />
+}
+```
 
--   Prefer **plain function components**
--   Use **explicit props typing**
--   Avoid `React.FC` unless required
--   Use **default values** instead of `defaultProps`
--   Destructure props for clarity
 
-------------------------------------------------------------------------
+React.FC is generally discouraged
 
-Happy coding 🚀
+Implicit children
+
+Less precise typing
+
+Adds little value in modern TS + React
+
+Typing FC with no props is redundant
+
+const MyComp: FC = () => { … }
+
+
+gives you no benefit over:
+
+const MyComp = () => { … }
+
+If you do want to include it in a “complete” cheatsheet
+
+Here it is, explicitly:
+
+```
+import type { FC } from "react"
+
+const MyComp: FC = () => {
+  return <div />
+}
+```
+
+
+or with implicit return:
+
+```
+const MyComp: FC = () => <div />
+```
+
+⚠️ This still implicitly allows children, even though you didn’t declare them.
+
+```
+Recommended modern equivalent (no props)
+const MyComp = () => {
+  return <div />
+}
+
+```
+
+```
+
+function Emarking() {
+  return <div />
+}
+```
+
+
+❌ const MyComp: FC = () => {} — valid, but not recommended
+
+✅ const MyComp = () => {} — preferred
+
